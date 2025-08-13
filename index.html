@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIESCO | حلول الطاقة المستدامة للمدن الذكية</title>
+    <meta name="description" content="SIESCO - الشركة السعودية للحلول المبتكرة للطاقة. تحويل حركة المركبات إلى كهرباء نظيفة ومستدامة">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1E3A8A;
+            --secondary-color: #10B981;
+            --accent-color: #F59E0B;
+            --background-color: #F8FAFC;
+            --text-color: #1F2937;
+            --white: #FFFFFF;
+            --dark: #111827;
+            --light-gray: #F3F4F6;
+            --border-color: #E5E7EB;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            direction: rtl;
+        }
+
+        body.english {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .lang-toggle {
+            background: linear-gradient(135deg, var(--secondary-color), #34D399);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-family: inherit;
+        }
+
+        .lang-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9) 0%, rgba(59, 130, 246, 0.9) 100%), url('images/siesco_hero_background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="60" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .title-main {
+            display: block;
+            background: linear-gradient(45deg, #FFFFFF, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-sub {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-color), #34D399);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-color), #34D399);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        /* Applications Section */
+        .applications {
+            background: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .app-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #E5E7EB;
+            overflow: hidden;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .app-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-color), #FBBF24);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .app-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature {
+            background: var(--background-color);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Technology Section */
+        .technology {
+            background: var(--white);
+        }
+
+        .tech-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .tech-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-diagram {
+            width: 100%;
+            height: 500px;
+            object-fit: contain;
+            border-radius: 16px;
+            background: var(--white);
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), #3B82F6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3B82F6 100%);
+            color: var(--white);
+        }
+
+        .contact .section-title,
+        .contact .section-subtitle {
+            color: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-color), #FBBF24);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon i {
+            font-size: 1.5rem;
+            color: var(--white);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .footer-text {
+            text-align: center;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .about-content,
+            .contact-content,
+            .tech-showcase {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .loading {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        /* Image overlay effects */
+        .image-overlay {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(30, 58, 138, 0.1), rgba(16, 185, 129, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-overlay:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SIESCO</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                    <a href="#about" class="nav-link" data-ar="عن سيسكو" data-en="About SIESCO">عن سيسكو</a>
+                    <a href="#applications" class="nav-link" data-ar="التطبيقات" data-en="Applications">التطبيقات</a>
+                    <a href="#technology" class="nav-link" data-ar="التقنية" data-en="Technology">التقنية</a>
+                    <a href="#contact" class="nav-link" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+                    <button class="lang-toggle" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="lang-text">English</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content loading">
+                <h1 class="hero-title">
+                    <span class="title-main">SIESCO</span>
+                    <span class="title-sub" data-ar="حلول الطاقة الحركية للمركبات" data-en="Vehicle Kinetic Energy Solutions">حلول الطاقة الحركية للمركبات</span>
+                </h1>
+                <p class="hero-tagline" data-ar="توليد طاقة مستدامة حيث لا تستطيع مصادر الطاقة المتجددة التقليدية الوصول" data-en="Sustainable power generation where traditional renewables can't reach">
+                    توليد طاقة مستدامة حيث لا تستطيع مصادر الطاقة المتجددة التقليدية الوصول
+                </p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        <span data-ar="اكتشف المزيد" data-en="Discover More">اكتشف المزيد</span>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i>
+                        <span data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</span>
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label" data-ar="توليد الطاقة" data-en="Power Generation">توليد الطاقة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">0%</div>
+                        <div class="stat-label" data-ar="انبعاثات كربونية" data-en="Carbon Emissions">انبعاثات كربونية</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label" data-ar="طاقة نظيفة" data-en="Clean Energy">طاقة نظيفة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header loading">
+                <h2 class="section-title" data-ar="ما هي سيسكو؟" data-en="What is SIESCO?">ما هي سيسكو؟</h2>
+                <p class="section-subtitle" data-ar="الشركة السعودية للحلول المبتكرة للطاقة" data-en="Saudi Innovative Energy Solutions Company">الشركة السعودية للحلول المبتكرة للطاقة</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text loading">
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 data-ar="مهمتنا" data-en="Our Mission">مهمتنا</h3>
+                    <p data-ar="تحويل الطاقة الحركية من عجلات المركبات إلى كهرباء نظيفة من خلال نظام محمول سهل النشر والتركيب في مناطق تدفق المرور العالي للسيارات والشاحنات." data-en="Converting kinetic energy from vehicle wheels into clean electricity through a portable system that is easy to deploy and install in high traffic flow areas for cars and trucks.">تحويل الطاقة الحركية من عجلات المركبات إلى كهرباء نظيفة من خلال نظام محمول سهل النشر والتركيب في مناطق تدفق المرور العالي للسيارات والشاحنات.</p>                    </div>
+                    
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 data-ar="تقنيتنا" data-en="Our Technology">تقنيتنا</h3>
+                        <p data-ar="نظام سيسكو المبتكر هو وحدة محمولة وسهلة النشر والتركيب، مصممة خصيصًا لالتقاط الطاقة الحركية من عجلات المركبات في مناطق تدفق المرور العالي." data-en="SIESCO's innovative system is a portable, easy-to-deploy and install unit, specifically designed to capture kinetic energy from vehicle wheels in high traffic flow areas.">نظام سيسكو المبتكر هو وحدة محمولة وسهلة النشر والتركيب، مصممة خصيصًا لالتقاط الطاقة الحركية من عجلات المركبات في مناطق تدفق المرور العالي.</p>
+                    </div>
+                </div>
+                
+                <div class="about-visual loading image-overlay">
+                    <img src="images/Smart_city_with_SIESCO_c82af413.png" alt="Smart City with SIESCO Technology" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="applications">
+        <div class="container">
+            <div class="section-header loading">
+                <h2 class="section-title" data-ar="مجالات تطبيق سيسكو" data-en="SIESCO Applications">مجالات تطبيق سيسكو</h2>
+                <p class="section-subtitle" data-ar="حلول طاقة مبتكرة للمناطق الحضرية عالية الحركة" data-en="Innovative energy solutions for high-traffic urban areas">حلول طاقة مبتكرة للمناطق الحضرية عالية الحركة</p>
+            </div>
+            
+            <div class="applications-grid">
+                <div class="app-card loading">
+                    <img src="images/Airport_energy_harvesting_c2bc8f11.png" alt="Airport Energy Harvesting System" class="app-image image-overlay">
+                    <div class="app-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 data-ar="المطارات ومراكز الطيران" data-en="Airports and Aviation Centers">المطارات ومراكز الطيران</h3>
+                    <p data-ar="مثالية للبنية التحتية للمطارات مع حركة مرورية كثيفة من التاكسي والحافلات ومركبات الخدمة" data-en="Ideal for airport infrastructure with heavy traffic from taxis, buses, and service vehicles">مثالية للبنية التحتية للمطارات مع حركة مرورية كثيفة من التاكسي والحافلات ومركبات الخدمة</p>
+                    <div class="app-features">
+                        <span class="feature" data-ar="حركة مرورية عالية" data-en="High Traffic">حركة مرورية عالية</span>
+                        <span class="feature" data-ar="عمليات 24/7" data-en="24/7 Operations">عمليات 24/7</span>
+                        <span class="feature" data-ar="مساحة محدودة" data-en="Limited Space">مساحة محدودة</span>
+                    </div>
+                </div>
+                
+                <div class="app-card loading">
+                    <img src="images/Mall_parking_energy_system_1cda872c.png" alt="Mall Parking Energy System" class="app-image image-overlay">
+                    <div class="app-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 data-ar="مراكز التسوق والتجزئة" data-en="Shopping Centers and Retail">مراكز التسوق والتجزئة</h3>
+                    <p data-ar="تطبيقات تجارية لمناطق وقوف السيارات مع حركة عملاء عالية وحاجة لتقليل تكاليف التشغيل" data-en="Commercial applications for parking areas with high customer traffic and need to reduce operating costs">تطبيقات تجارية لمناطق وقوف السيارات مع حركة عملاء عالية وحاجة لتقليل تكاليف التشغيل</p>
+                    <div class="app-features">
+                        <span class="feature" data-ar="مواقف سيارات" data-en="Parking Areas">مواقف سيارات</span>
+                        <span class="feature" data-ar="توفير التكاليف" data-en="Cost Savings">توفير التكاليف</span>
+                        <span class="feature" data-ar="حركة عملاء" data-en="Customer Traffic">حركة عملاء</span>
+                    </div>
+                </div>
+                
+                <div class="app-card loading">
+                    <img src="images/port_energy_harvesting.png" alt="Port Energy Harvesting System" class="app-image image-overlay">
+                    <div class="app-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3 data-ar="الموانئ والمحطات البحرية" data-en="Ports and Maritime Terminals">الموانئ والمحطات البحرية</h3>
+                    <p data-ar="حلول طاقة للموانئ والمحطات البحرية مع حركة مرور عالية للشاحنات والمركبات الثقيلة، حيث يتم التقاط الطاقة الحركية من عجلات المركبات وتحويلها إلى كهرباء نظيفة." data-en="Energy solutions for ports and maritime terminals with high traffic of trucks and heavy vehicles, where kinetic energy is captured from vehicle wheels and converted into clean electricity.">حلول طاقة للموانئ والمحطات البحرية مع حركة مرور عالية للشاحنات والمركبات الثقيلة، حيث يتم التقاط الطاقة الحركية من عجلات المركبات وتحويلها إلى كهرباء نظيفة.</p>                    <div class="app-features">
+                        <span class="feature" data-ar="شاحنات ثقيلة" data-en="Heavy Trucks">شاحنات ثقيلة</span>
+                        <span class="feature" data-ar="حركة مرور عالية" data-en="High Traffic">حركة مرور عالية</span>
+                        <span class="feature" data-ar="توليد طاقة" data-en="Energy Generation">توليد طاقة</span>
+                    </div>
+                </div>
+                
+                <div class="app-card loading">
+                    <img src="images/industrial_zone_energy.png" alt="Industrial Zone Energy System" class="app-image image-overlay">
+                    <div class="app-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 data-ar="المناطق الصناعية" data-en="Industrial Zones">المناطق الصناعية</h3>
+                    <p data-ar="للمصانع والمناطق الصناعية ذات حركة المرور العالية للمركبات الثقيلة، حيث يتم التقاط الطاقة الحركية من عجلات المركبات وتحويلها إلى كهرباء نظيفة." data-en="For factories and industrial areas with high traffic of heavy vehicles, where kinetic energy is captured from vehicle wheels and converted into clean electricity.">للمصانع والمناطق الصناعية ذات حركة المرور العالية للمركبات الثقيلة، حيث يتم التقاط الطاقة الحركية من عجلات المركبات وتحويلها إلى كهرباء نظيفة.</p>
+                    <div class="app-features">
+                        <span class="feature" data-ar="آلات ثقيلة" data-en="Heavy Machinery">آلات ثقيلة</span>
+                        <span class="feature" data-ar="لوجستيات" data-en="Logistics">لوجستيات</span>
+                        <span class="feature" data-ar="استهلاك عالي" data-en="High Consumption">استهلاك عالي</span>
+                    </div>
+                </div>
+                
+                <div class="app-card loading">
+                    <img src="images/construction_site_energy.png" alt="Construction Site Energy System" class="app-image image-overlay">
+                    <div class="app-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <h3 data-ar="مواقع البناء" data-en="Construction Sites">مواقع البناء</h3>
+                    <p data-ar="طاقة خارج الشبكة للمواقع النائية مع مركبات بناء ثقيلة وحاجة مؤقتة للطاقة" data-en="Off-grid power for remote sites with heavy construction vehicles and temporary energy needs">طاقة خارج الشبكة للمواقع النائية مع مركبات بناء ثقيلة وحاجة مؤقتة للطاقة</p>
+                    <div class="app-features">
+                        <span class="feature" data-ar="مواقع نائية" data-en="Remote Sites">مواقع نائية</span>
+                        <span class="feature" data-ar="تركيب مؤقت" data-en="Temporary Setup">تركيب مؤقت</span>
+                        <span class="feature" data-ar="مركبات ثقيلة" data-en="Heavy Vehicles">مركبات ثقيلة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="technology">
+        <div class="container">
+            <div class="section-header loading">
+                <h2 class="section-title" data-ar="كيف تعمل تقنية سيسكو" data-en="How SIESCO Technology Works">كيف تعمل تقنية سيسكو</h2>
+                <p class="section-subtitle" data-ar="عملية تحويل الطاقة الحركية إلى كهرباء نظيفة" data-en="Converting kinetic energy into clean electricity">عملية تحويل الطاقة الحركية إلى كهرباء نظيفة</p>
+            </div>
+            
+            <div class="tech-showcase">
+                <div class="tech-content loading">
+                    <h3 data-ar="نظام حصاد الطاقة الحضري" data-en="Urban Energy Harvesting System">نظام حصاد الطاقة الحضري</h3>
+                    <p data-ar="تقنية سيسكو المتقدمة تحول الطرق العادية إلى مولدات طاقة ذكية. النظام يلتقط الطاقة الحركية من عجلات المركبات ويحولها إلى كهرباء نظيفة يمكن استخدامها فوراً أو تخزينها للاستخدام اللاحق." data-en="SIESCO's advanced technology transforms ordinary roads into smart energy generators. The system captures kinetic energy from vehicle wheels and converts it into clean electricity that can be used immediately or stored for later use.">تقنية سيسكو المتقدمة تحول الطرق العادية إلى مولدات طاقة ذكية. النظام يلتقط الطاقة الحركية من عجلات المركبات ويحولها إلى كهرباء نظيفة يمكن استخدامها فوراً أو تخزينها للاستخدام اللاحق.</p>
+                    
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <h4 data-ar="التكامل الحضري الذكي" data-en="Smart Urban Integration">التكامل الحضري الذكي</h4>
+                        <p data-ar="يتكامل النظام بسلاسة مع البنية التحتية الموجودة دون تعطيل حركة المرور أو الحاجة لمساحات إضافية." data-en="The system integrates seamlessly with existing infrastructure without disrupting traffic flow or requiring additional space.">يتكامل النظام بسلاسة مع البنية التحتية الموجودة دون تعطيل حركة المرور أو الحاجة لمساحات إضافية.</p>
+                    </div>
+                </div>
+                
+                <div class="tech-visual loading image-overlay">
+                    <img src="images/siesco_prototype_diagram.png" alt="SIESCO Portable Kinetic Energy Prototype" class="tech-image" style="background: white; padding: 20px; object-fit: contain;">
+                </div>
+            </div>
+            
+            <!-- Technology Diagram -->
+            <div class="tech-showcase">
+                <div class="tech-visual loading">
+                    <img src="images/energy_technology_diagram.png" alt="SIESCO Technology Diagram" class="tech-diagram">
+                </div>
+                
+                <div class="tech-content loading">
+                    <h3 data-ar="آلية العمل التقنية" data-en="Technical Working Mechanism">آلية العمل التقنية</h3>
+                    <p data-ar="يوضح المخطط التقني كيفية عمل تقنية سيسكو لحصاد الطاقة الحركية. عندما تمر المركبات فوق الألواح المدمجة في الطريق، يتم تحويل الطاقة الحركية من عجلات المركبات إلى طاقة كهربائية من خلال نظام متطور من أجهزة الاستشعار والمحولات." data-en="The technical diagram shows how SIESCO's kinetic energy harvesting technology works. When vehicles pass over the integrated road panels, kinetic energy from vehicle wheels is converted into electrical energy through an advanced system of sensors and converters.">يوضح المخطط التقني كيفية عمل تقنية سيسكو لحصاد الطاقة الحركية. عندما تمر المركبات فوق الألواح المدمجة في الطريق، يتم تحويل الطاقة الحركية من عجلات المركبات إلى طاقة كهربائية من خلال نظام متطور من أجهزة الاستشعار والمحولات.</p>
+                    
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 data-ar="تحويل فوري للطاقة" data-en="Instant Energy Conversion">تحويل فوري للطاقة</h4>
+                        <p data-ar="النظام يحول الطاقة الحركية من عجلات المركبات إلى كهرباء بكفاءة عالية ويوفر إمدادات طاقة مستمرة للشبكة الكهربائية." data-en="The system converts kinetic energy from vehicle wheels to electricity with high efficiency and provides continuous power supply to the electrical grid.">النظام يحول الطاقة الحركية من عجلات المركبات إلى كهرباء بكفاءة عالية ويوفر إمدادات طاقة مستمرة للشبكة الكهربائية.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-steps">
+                <div class="step-card loading">
+                    <div class="step-number">1</div>
+                    <h4 data-ar="التركيب الذكي" data-en="Smart Installation">التركيب الذكي</h4>
+                    <p data-ar="يتكامل بسلاسة مع الطرق الموجودة، ألواح معيارية لسهولة الصيانة، تصميم مقاوم للطقس ومتين" data-en="Seamlessly integrates with existing roads, modular panels for easy maintenance, weather-resistant and durable design">يتكامل بسلاسة مع الطرق الموجودة، ألواح معيارية لسهولة الصيانة، تصميم مقاوم للطقس ومتين</p>
+                </div>
+                
+                <div class="step-card loading">
+                    <div class="step-number">2</div>
+                    <h4 data-ar="تحويل الطاقة" data-en="Energy Conversion">تحويل الطاقة</h4>
+                    <p data-ar="يلتقط الطاقة الحركية من وزن المركبة، يحول الضغط إلى طاقة كهربائية، توليد طاقة فوري عند التلامس" data-en="Captures kinetic energy from vehicle weight, converts pressure to electrical energy, instant power generation upon contact">يلتقط الطاقة الحركية من وزن المركبة، يحول الضغط إلى طاقة كهربائية، توليد طاقة فوري عند التلامس</p>
+                </div>
+                
+                <div class="step-card loading">
+                    <div class="step-number">3</div>
+                    <h4 data-ar="تكامل الشبكة الذكية" data-en="Smart Grid Integration">تكامل الشبكة الذكية</h4>
+                    <p data-ar="مراقبة وتحليلات في الوقت الفعلي، مزامنة تلقائية مع الشبكة، إدارة النظام عن بُعد" data-en="Real-time monitoring and analytics, automatic grid synchronization, remote system management">مراقبة وتحليلات في الوقت الفعلي، مزامنة تلقائية مع الشبكة، إدارة النظام عن بُعد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header loading">
+                <h2 class="section-title" data-ar="هل أنت مستعد لتزويد مساحتك الحضرية بالطاقة؟" data-en="Ready to Power Your Urban Space?">هل أنت مستعد لتزويد مساحتك الحضرية بالطاقة؟</h2>
+                <p class="section-subtitle" data-ar="حول المناطق ذات الحركة المرورية العالية إلى مصادر طاقة مستدامة مع سيسكو" data-en="Transform high-traffic areas into sustainable energy sources with SIESCO">حول المناطق ذات الحركة المرورية العالية إلى مصادر طاقة مستدامة مع سيسكو</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info loading">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3 data-ar="موقعنا" data-en="Our Location">موقعنا</h3>
+                        <p data-ar="المملكة العربية السعودية<br>الرياض" data-en="Kingdom of Saudi Arabia<br>Riyadh">المملكة العربية السعودية<br>الرياض</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 data-ar="اتصل بنا" data-en="Call Us">اتصل بنا</h3>
+                        <p>+966 XX XXX XXXX</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 data-ar="راسلنا" data-en="Email Us">راسلنا</h3>
+                        <p>info@siesco.sa</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form loading">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-ar="الاسم" data-en="Name">الاسم</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company" data-ar="الشركة" data-en="Company">الشركة</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" data-ar="الرسالة" data-en="Message">الرسالة</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SIESCO</span>
+                </div>
+                
+                <div class="footer-text">
+                    <p data-ar="الشركة السعودية للحلول المبتكرة للطاقة - تحويل حركة المركبات إلى مستقبل مستدام" data-en="Saudi Innovative Energy Solutions Company - Converting vehicle movement into a sustainable future">الشركة السعودية للحلول المبتكرة للطاقة - تحويل حركة المركبات إلى مستقبل مستدام</p>
+                </div>
+                
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-ar="© 2024 SIESCO. جميع الحقوق محفوظة." data-en="© 2024 SIESCO. All rights reserved.">&copy; 2024 SIESCO. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentLanguage = 'ar';
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'ar' ? 'en' : 'ar';
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const html = document.documentElement;
+            const body = document.body;
+            
+            if (currentLanguage === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                body.classList.add('english');
+                document.getElementById('lang-text').textContent = 'العربية 🇸🇦';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                body.classList.remove('english');
+                document.getElementById('lang-text').textContent = 'English 🇬🇧';
+            }
+
+            // Update all elements with data attributes
+            const elements = document.querySelectorAll('[data-ar][data-en]');
+            elements.forEach(element => {
+                const text = currentLanguage === 'ar' ? element.getAttribute('data-ar') : element.getAttribute('data-en');
+                if (element.innerHTML.includes('<br>')) {
+                    element.innerHTML = text;
+                } else {
+                    element.textContent = text;
+                }
+            });
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalHTML = submitBtn.innerHTML;
+            
+            const loadingText = currentLanguage === 'ar' ? 
+                '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...' : 
+                '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            const successText = currentLanguage === 'ar' ? 
+                '<i class="fas fa-check"></i> تم الإرسال بنجاح!' : 
+                '<i class="fas fa-check"></i> Message Sent Successfully!';
+            
+            submitBtn.innerHTML = loadingText;
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                this.reset();
+                submitBtn.innerHTML = successText;
+                submitBtn.style.background = 'linear-gradient(135deg, #10B981, #34D399)';
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
+                }, 3000);
+            }, 2000);
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                if (target === '24/7') return;
+                
+                const isPercentage = target.includes('%');
+                const number = parseInt(target.replace(/[^\d]/g, ''));
+                
+                let current = 0;
+                const increment = number / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= number) {
+                        current = number;
+                        clearInterval(timer);
+                    }
+                    
+                    if (isPercentage) {
+                        counter.textContent = Math.floor(current) + '%';
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 50);
+            });
+        }
+
+        // Initialize animations when page loads
+        window.addEventListener('load', function() {
+            setTimeout(animateCounters, 1000);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Image loading optimization
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                });
+                
+                img.addEventListener('error', function() {
+                    console.log('Image failed to load:', this.src);
+                    // Try to reload the image once
+                    if (!this.hasAttribute('data-retry')) {
+                        this.setAttribute('data-retry', 'true');
+                        setTimeout(() => {
+                            this.src = this.src + '?retry=' + Date.now();
+                        }, 1000);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
